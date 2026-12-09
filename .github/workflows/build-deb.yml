@@ -25,16 +25,21 @@ jobs:
           submodules: recursive
           path: src
 
+      - name: Install Qt 6.8
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.8.*"
+          modules: "qt5compat qtnetworkauth"
+          cache: true
+
       - name: Install dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential cmake ninja-build extra-cmake-modules pkg-config git \
-            qt6-base-dev qt6-base-private-dev qt6-5compat-dev qt6-networkauth-dev \
-            qt6-svg-dev libqt6core5compat6-dev \
-            zlib1g-dev libgl1-mesa-dev libarchive-dev libqrencode-dev \
-            libtomlplusplus-dev libcmark-dev scdoc dpkg-dev \
-            openjdk-17-jdk
+            zlib1g-dev libgl1-mesa-dev libegl1-mesa-dev libxkbcommon-dev \
+            libarchive-dev libqrencode-dev libtomlplusplus-dev libcmark-dev \
+            scdoc dpkg-dev patchelf openjdk-17-jdk
 
       - name: Build deb
         run: |
