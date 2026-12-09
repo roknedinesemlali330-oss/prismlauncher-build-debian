@@ -37,8 +37,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential cmake ninja-build extra-cmake-modules pkg-config git \
-            zlib1g-dev libgl1-mesa-dev libegl1-mesa-dev libxkbcommon-dev \
-            libarchive-dev libqrencode-dev libtomlplusplus-dev libcmark-dev \
+            zlib1g-dev libgl1-mesa-dev libegl1-mesa-dev libxkbcommon-dev libvulkan-dev \
+            libarchive-dev libqrencode-dev libtomlplusplus-dev libcmark-dev cmark \
             scdoc dpkg-dev patchelf openjdk-17-jdk
 
       - name: Build deb
